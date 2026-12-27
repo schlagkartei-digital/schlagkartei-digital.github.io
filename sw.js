@@ -1,5 +1,5 @@
 /* Schlagkartei (eigenständig) – Offline-Start. */
-const CACHE = "schlagkartei-v1";
+const CACHE = "schlagkartei-v2";
 const SHELL = ["./", "app.js", "app.css", "firebase-config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
   "kartei.js", "kartei.css", "leaflet.js", "leaflet.css", "bvl/mittel.json", "bvl/details.json"];
 const SDK = ["app", "auth", "firestore"].map(n => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}-compat.js`);

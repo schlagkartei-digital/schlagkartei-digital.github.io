@@ -1,12 +1,10 @@
-// Datenbank der eigenständigen Schlagkartei.
-// Werte aus: Firebase › Projekteinstellungen › Meine Apps › Web-App. Sie dürfen öffentlich sein,
+// Datenbank der Schlagkartei (Firebase). Diese Werte dürfen öffentlich sein,
 // geschützt werden die Daten durch die Google-Anmeldung und firestore.rules.
-// Solange hier "HIER" steht, läuft die App nur als Probelauf (Daten bleiben auf dem Gerät).
 self.SK_FIREBASE = {
-  apiKey: "HIER",
-  authDomain: "HIER.firebaseapp.com",
-  projectId: "HIER",
-  storageBucket: "HIER.firebasestorage.app",
-  messagingSenderId: "HIER",
-  appId: "HIER"
+  apiKey: "AIzaSyC-0Hqkn2nJLthjVUHp3S1WBNWvmaQGS8A",
+  authDomain: "schlagkartei-5cc9f.firebaseapp.com",
+  projectId: "schlagkartei-5cc9f",
+  storageBucket: "schlagkartei-5cc9f.firebasestorage.app",
+  messagingSenderId: "398865960305",
+  appId: "1:398865960305:web:70c720fffeb398cfa3fad0"
 };
