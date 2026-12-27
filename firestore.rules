@@ -1,0 +1,20 @@
+rules_version = '2';
+// Regeln für das Firebase-Projekt der Schlagkartei.
+// Wer hinein darf, steht in /freigabe/{E-Mail in Kleinbuchstaben}: { betrieb: "kennung", recht: "schreiben" | "lesen" }.
+// Diese Einträge lassen sich nur in der Firebase-Konsole anlegen, nicht aus der App.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function mail() { return request.auth.token.email.lower(); }
+    function angemeldet() { return request.auth != null && request.auth.token.email_verified == true; }
+    function frei() { return get(/databases/$(database)/documents/freigabe/$(mail())).data; }
+
+    match /freigabe/{adresse} {
+      allow get: if angemeldet() && adresse == mail();
+      allow list, write: if false;
+    }
+    match /betriebe/{betrieb}/{rest=**} {
+      allow read: if angemeldet() && frei().betrieb == betrieb && frei().recht in ['lesen', 'schreiben'];
+      allow write: if angemeldet() && frei().betrieb == betrieb && frei().recht == 'schreiben';
+    }
+  }
+}

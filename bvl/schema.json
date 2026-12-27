@@ -1,0 +1,328 @@
+{
+ "awg": {
+  "n": 31205,
+  "spalten": [
+   "m_row$$",
+   "awg_id",
+   "kennr",
+   "antragnr",
+   "awgnr",
+   "anwendungen_anz_je_befall",
+   "anwendungen_max_je_vegetation",
+   "anwendungsbereich",
+   "anwendungstechnik",
+   "aw_abstand_bis",
+   "aw_abstand_einheit",
+   "aw_abstand_von",
+   "einsatzgebiet",
+   "kultur_erl",
+   "schadorg_erl",
+   "stadium_kultur_bem",
+   "stadium_kultur_bis",
+   "stadium_kultur_kodeliste",
+   "stadium_kultur_von",
+   "stadium_schadorg_bem",
+   "stadium_schadorg_bis",
+   "stadium_schadorg_kodeliste",
+   "stadium_schadorg_von",
+   "wirkungsbereich",
+   "genehmigung",
+   "huk",
+   "anwenderkategorie",
+   "mittelaufwand",
+   "aufwand_pro_jahr_einheit"
+  ],
+  "beispiel": [
+   {
+    "m_row$$": "AABA69AAEAAABeJAAg",
+    "awg_id": "038581-00/01-001",
+    "kennr": "038581-00",
+    "antragnr": "01",
+    "awgnr": "001",
+    "anwendungen_anz_je_befall": 1,
+    "anwendungen_max_je_vegetation": 1,
+    "anwendungsbereich": "FX",
+    "anwendungstechnik": "SXX",
+    "aw_abstand_bis": null,
+    "aw_abstand_einheit": null,
+    "aw_abstand_von": null,
+    "einsatzgebiet": "A",
+    "kultur_erl": null,
+    "schadorg_erl": null,
+    "stadium_kultur_bem": null,
+    "stadium_kultur_bis": "18",
+    "stadium_kultur_kodeliste": 152,
+    "stadium_kultur_von": "12",
+    "stadium_schadorg_bem": null,
+    "stadium_schadorg_bis": null,
+    "stadium_schadorg_kodeliste": null,
+    "stadium_schadorg_von": null,
+    "wirkungsbereich": "H",
+    "genehmigung": "N",
+    "huk": "N",
+    "anwenderkategorie": "Beruflich",
+    "mittelaufwand": 1,
+    "aufwand_pro_jahr_einheit": "LH"
+   },
+   {
+    "m_row$$": "AABA69AAEAAABeJAAh",
+    "awg_id": "038651-00/00-001",
+    "kennr": "038651-00",
+    "antragnr": "00",
+    "awgnr": "001",
+    "anwendungen_anz_je_befall": 1,
+    "anwendungen_max_je_vegetation": 1,
+    "anwendungsbereich": "FX",
+    "anwendungstechnik": "SXX",
+    "aw_abstand_bis": null,
+    "aw_abstand_einheit": null,
+    "aw_abstand_von": null,
+    "einsatzgebiet": "A",
+    "kultur_erl": null,
+    "schadorg_erl": null,
+    "stadium_kultur_bem": null,
+    "stadium_kultur_bis": "18",
+    "stadium_kultur_kodeliste": 152,
+    "stadium_kultur_von": "12",
+    "stadium_schadorg_bem": null,
+    "stadium_schadorg_bis": null,
+    "stadium_schadorg_kodeliste": null,
+    "stadium_schadorg_von": null,
+    "wirkungsbereich": "H",
+    "genehmigung": "N",
+    "huk": "N",
+    "anwenderkategorie": "Beruflich",
+    "mittelaufwand": null,
+    "aufwand_pro_jahr_einheit": "LH"
+   },
+   {
+    "m_row$$": "AABA69AAEAAABeJAAi",
+    "awg_id": "038651-00/00-002",
+    "kennr": "038651-00",
+    "antragnr": "00",
+    "awgnr": "002",
+    "anwendungen_anz_je_befall": 1,
+    "anwendungen_max_je_vegetation": 1,
+    "anwendungsbereich": "FX",
+    "anwendungstechnik": "SXX",
+    "aw_abstand_bis": null,
+    "aw_abstand_einheit": null,
+    "aw_abstand_von": null,
+    "einsatzgebiet": "A",
+    "kultur_erl": null,
+    "schadorg_erl": null,
+    "stadium_kultur_bem": null,
+    "stadium_kultur_bis": "18",
+    "stadium_kultur_kodeliste": 152,
+    "stadium_kultur_von": "12",
+    "stadium_schadorg_bem": null,
+    "stadium_schadorg_bis": null,
+    "stadium_schadorg_kodeliste": null,
+    "stadium_schadorg_von": null,
+    "wirkungsbereich": "H",
+    "genehmigung": "N",
+    "huk": "N",
+    "anwenderkategorie": "Beruflich",
+    "mittelaufwand": null,
+    "aufwand_pro_jahr_einheit": "LH"
+   }
+  ]
+ },
+ "awg_kultur": {
+  "n": 42975,
+  "spalten": [
+   "m_row$$",
+   "awg_id",
+   "kultur",
+   "ausgenommen",
+   "sortier_nr"
+  ],
+  "beispiel": [
+   {
+    "m_row$$": "AABA7HAAEAAACZ8ABv",
+    "awg_id": "008629-61/00-055",
+    "kultur": "NNNZZ",
+    "ausgenommen": "N",
+    "sortier_nr": 1
+   },
+   {
+    "m_row$$": "AABA7HAAEAAACZ8ABw",
+    "awg_id": "008629-62/00-055",
+    "kultur": "NNNZZ",
+    "ausgenommen": "N",
+    "sortier_nr": 1
+   },
+   {
+    "m_row$$": "AABA7HAAEAAACZ8ABx",
+    "awg_id": "008629-63/00-055",
+    "kultur": "NNNZZ",
+    "ausgenommen": "N",
+    "sortier_nr": 1
+   }
+  ]
+ },
+ "awg_wartezeit": {
+  "n": 41938,
+  "spalten": [
+   "m_row$$",
+   "awg_wartezeit_nr",
+   "awg_id",
+   "kultur",
+   "anwendungsbereich",
+   "erlaeuterung",
+   "sortier_nr",
+   "gesetzt_wartezeit",
+   "gesetzt_wartezeit_bem"
+  ],
+  "beispiel": [
+   {
+    "m_row$$": "AABA7ZAAEAAAExYABj",
+    "awg_wartezeit_nr": 177578,
+    "awg_id": "027821-62/00-005",
+    "kultur": "NNNZW",
+    "anwendungsbereich": "FX",
+    "erlaeuterung": null,
+    "sortier_nr": 1,
+    "gesetzt_wartezeit": null,
+    "gesetzt_wartezeit_bem": "XN"
+   },
+   {
+    "m_row$$": "AABA7ZAAEAAAExYABk",
+    "awg_wartezeit_nr": 177578,
+    "awg_id": "027821-63/00-005",
+    "kultur": "NNNZW",
+    "anwendungsbereich": "FX",
+    "erlaeuterung": null,
+    "sortier_nr": 1,
+    "gesetzt_wartezeit": null,
+    "gesetzt_wartezeit_bem": "XN"
+   },
+   {
+    "m_row$$": "AABA7ZAAEAAAExYABl",
+    "awg_wartezeit_nr": 177578,
+    "awg_id": "027821-64/00-005",
+    "kultur": "NNNZW",
+    "anwendungsbereich": "FX",
+    "erlaeuterung": null,
+    "sortier_nr": 1,
+    "gesetzt_wartezeit": null,
+    "gesetzt_wartezeit_bem": "XN"
+   }
+  ]
+ },
+ "auflagen": {
+  "n": 132806,
+  "spalten": [
+   "m_row$$",
+   "auflage",
+   "weitere_bedingung",
+   "ebene",
+   "kultur",
+   "anwendungstechnik",
+   "abstand",
+   "anwendbest",
+   "redu_abstand",
+   "auflagenr"
+  ],
+  "beispiel": [
+   {
+    "m_row$$": "AABA65AAEAAAAKIAA/",
+    "auflage": "NW701",
+    "weitere_bedingung": null,
+    "ebene": "024138-00/00-017",
+    "kultur": null,
+    "anwendungstechnik": null,
+    "abstand": null,
+    "anwendbest": "J",
+    "redu_abstand": null,
+    "auflagenr": 61145510
+   },
+   {
+    "m_row$$": "AABA65AAEAAAAKIABA",
+    "auflage": "VV600",
+    "weitere_bedingung": null,
+    "ebene": "024138-00/00-018",
+    "kultur": null,
+    "anwendungstechnik": null,
+    "abstand": null,
+    "anwendbest": "N",
+    "redu_abstand": null,
+    "auflagenr": 61145511
+   },
+   {
+    "m_row$$": "AABA65AAEAAAAKIABB",
+    "auflage": "NW606",
+    "weitere_bedingung": null,
+    "ebene": "024138-00/00-004",
+    "kultur": null,
+    "anwendungstechnik": null,
+    "abstand": 20,
+    "anwendbest": "J",
+    "redu_abstand": null,
+    "auflagenr": 61145512
+   }
+  ]
+ },
+ "auflage_redu": {
+  "n": 28664,
+  "spalten": [
+   "m_row$$",
+   "auflagenr",
+   "kategorie",
+   "redu_abstand"
+  ],
+  "beispiel": [
+   {
+    "m_row$$": "AABA63AAEAAAGZRABu",
+    "auflagenr": 61215250,
+    "kategorie": "50%",
+    "redu_abstand": "  5"
+   },
+   {
+    "m_row$$": "AABA63AAEAAAGZRABv",
+    "auflagenr": 61215250,
+    "kategorie": "75%",
+    "redu_abstand": "  *"
+   },
+   {
+    "m_row$$": "AABA63AAEAAAGZRABw",
+    "auflagenr": 61215250,
+    "kategorie": "90%",
+    "redu_abstand": "  *"
+   }
+  ]
+ },
+ "kode": {
+  "n": 31009,
+  "spalten": [
+   "kode",
+   "kodeliste",
+   "sprache",
+   "kodetext",
+   "sperre"
+  ],
+  "beispiel": [
+   {
+    "kode": "5DNFT",
+    "kodeliste": 30,
+    "sprache": "DE",
+    "kodetext": "5 Tage nach Auftreten von mehr als 10 Eigelegen an 50 Pflanzen",
+    "sperre": "N"
+   },
+   {
+    "kode": "WA854",
+    "kodeliste": 74,
+    "sprache": "DE",
+    "kodetext": "Anwendung nur in der Zeit vom 01. Juli bis 31. August.",
+    "sperre": "N"
+   },
+   {
+    "kode": "VH388",
+    "kodeliste": 74,
+    "sprache": "GB",
+    "kodetext": "In the technical concentrate diquat dibromide the content of 1,2-Dibromethan may not exceed 10 mg/kg.",
+    "sperre": "N"
+   }
+  ]
+ }
+}

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Schlagkartei</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#23331f">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Schlagkartei">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="kartei.css">
+</head>
+<body>
+<header class="band"><div class="wrap"><div class="titel"><b id="hofname">Schlagkartei</b><button type="button" id="aus" hidden>Abmelden</button></div>
+<div id="tallyLbl" hidden></div><div class="tally" id="tally"></div></div></header>
+<div id="netz" class="hinweis" hidden></div>
+<div id="probe" class="hinweis" hidden><b>Probelauf:</b> Alles bleibt nur in diesem Browser gespeichert und kann verloren gehen. Unter „Export“ kannst du eine Sicherung speichern und später übernehmen.</div>
+<main class="wrap">
+  <section id="login" class="box" hidden><h2>Anmelden</h2><p id="loginTxt">Melde dich mit dem Google-Konto an, das für deinen Betrieb freigeschaltet ist.</p>
+    <button type="button" class="primary" id="gLogin">Mit Google anmelden</button><button type="button" class="ghost" id="probeAn">Erst ausprobieren</button></section>
+  <p id="lade" class="lade">Schlagkartei wird geladen …</p>
+  <section id="vKartei" hidden></section>
+</main>
+<div id="malen" hidden><div id="malkarte"></div><div class="malkopf"><b id="malha">Ecken antippen</b><span>Tippe die Ecken des Schlags der Reihe nach an.</span></div>
+  <div class="malfuss"><button type="button" data-mal="ort">Mein Standort</button><button type="button" data-mal="zurueck">Letzte Ecke weg</button><button type="button" data-mal="ab">Abbrechen</button><button type="button" class="primary" data-mal="ok" disabled>Übernehmen</button></div></div>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+<script src="leaflet.js"></script>
+<script src="firebase-config.js"></script>
+<script src="app.js"></script>
+<script src="kartei.js"></script>
+<script>skStart()</script>
+</body>
+</html>
