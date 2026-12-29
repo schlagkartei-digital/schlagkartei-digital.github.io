@@ -273,7 +273,7 @@ function render(){
   else if(altKarte){KM=null;KPOLY={};KPEND=null}
   if(typeof VIEW!=='undefined'&&VIEW==='kartei')KarteiTally();
 }
-function go(v){view=VIEWS[v]?v:'start';SE=NEXT_SE;NEXT_SE=null;DE=null;DG=null;BVLP=null;ME=null;pendingDel=null;exOut='';render();R0.scrollIntoView({block:'start'})}
+function go(v){view=VIEWS[v]?v:'start';SE=NEXT_SE;NEXT_SE=null;DE=null;DG=null;BVLP=null;ME=null;LF=null;pendingDel=null;exOut='';render();R0.scrollIntoView({block:'start'})}
 KarteiRender=render;
 /* Kopfleiste (Tally) in der Kartei: Maßnahmen im Erntejahr, offene Pflichtangaben, nächste Abgabe */
 KarteiTally=function(){const t=document.getElementById('tally');if(!t||!READY)return;const lb=document.getElementById('tallyLbl');if(lb)lb.hidden=true;
@@ -567,6 +567,39 @@ function vBetrieb(){const b={...S.betrieb,...(BSD||{})},liste=k=>BSD&&BSD[k]!=nu
 <label><input type="checkbox" data-bs="duengung" ${b.duengung!==false?'checked':''}>Auch Düngung und Düngebedarfsermittlung nutzen</label>
 <div class="acts"><button data-act="bsSave">Speichern</button></div></div>`}
 
+/* ── Lieferung ins Lager buchen, wahlweise mit Foto vom Etikett ── */
+let LF=null; /* {phase:'lesen'|'form', msg, k, name, znr, ende, je, anz, einheit, datum} */
+const lfLeer=o=>({phase:'form',msg:'',k:[],name:'',znr:'',ende:'',je:'',anz:'1',einheit:'l',datum:TODAY,...o});
+const lfZiel=()=>S.mittel.find(m=>LF.znr?m.znr===LF.znr:!m.znr&&LF.name&&m.name.toLowerCase()===LF.name.trim().toLowerCase());
+const lfFaktor=(von,nach)=>von===nach?1:({'ml>l':.001,'l>ml':1000,'g>kg':.001,'kg>g':1000})[von+'>'+nach]||null;
+const lfSumme=()=>{const j=pn(LF.je),a=pn(LF.anz);return j>0&&a>0?Math.round(j*a*1e4)/1e4:0};
+const lfText=()=>{const n=lfSumme(),z=lfZiel();return (n?`Ins Lager kommen <b>${num(n)} ${esc(LF.einheit)}</b>. `:'')+(z?`„${esc(z.name)}“ ist schon angelegt, die Menge wird dazugerechnet.`:LF.name.trim()?'Das Mittel wird neu angelegt.':'')};
+async function scanFoto(datei){if(!S.bvl.list.length){toast('Die BVL-Liste ist noch nicht geladen. Bitte gleich noch einmal versuchen.');return}
+  const lf=LF=lfLeer({phase:'lesen',msg:'Foto wird geöffnet …'});render();
+  try{if(!window.etikettLesen)await new Promise((ok,no)=>{const s=document.createElement('script');s.src='ocr/etikett.js';s.onload=ok;s.onerror=()=>{s.remove();no(new Error('Der Scanner konnte nicht geladen werden. Beim ersten Mal braucht er Internet.'))};document.head.append(s)});
+    const e=await etikettLesen(datei,S.bvl.list,m=>{if(LF===lf){lf.msg=m;const x=$('#lfmsg');if(x)x.textContent=m}});
+    if(LF!==lf)return;LF=lfLeer({k:e.k,je:e.menge?num(e.menge):'',einheit:e.einheit||'l'});
+    if(e.k.length&&e.k[0].sicher&&!(e.k[1]&&e.k[1].sicher))lfWahl(e.k[0]);
+    LF.msg=!e.k.length?'Auf dem Foto wurde kein Mittel erkannt. Am besten klappt es, wenn der Name oder die Zulassungsnummer groß, gerade und ohne Spiegelung im Bild ist. Du kannst den Namen auch unten eintippen.':LF.znr?'Erkannt an der Zulassungsnummer. Bitte kurz mit dem Kanister vergleichen.':'Welches Mittel ist es? Bitte antippen und die Zulassungsnummer mit dem Kanister vergleichen.';
+    if(e.k.length)LF.msg+=e.menge?' Schau auch, ob der Inhalt stimmt.':' Den Inhalt trägst du selbst ein.';
+  }catch(err){if(LF!==lf)return;LF=lfLeer({msg:err&&err.message||'Das Foto konnte nicht gelesen werden.'})}
+  render()}
+function lfWahl(x){LF.name=x.name;LF.znr=x.znr;LF.ende=x.ende||'';const z=lfZiel();if(z&&!LF.je)LF.einheit=z.einheit||'l'}
+function vLieferung(){
+  if(LF.phase==='lesen')return `<div class="card"><h3>Etikett wird gelesen</h3><p class="note" id="lfmsg" role="status">${esc(LF.msg)}</p><div class="acts"><button class="ghost" data-act="lfWeg">Abbrechen</button></div></div>`;
+  return `<div class="card"><h3>Lieferung ins Lager</h3>${LF.msg?`<p class="note" role="status">${esc(LF.msg)}</p>`:''}
+${LF.k.length?`<div class="acts" style="margin-bottom:14px">${LF.k.map((x,i)=>`<button class="${x.znr===LF.znr?'':'ghost'}" aria-pressed="${x.znr===LF.znr}" data-act="lfNimm" data-i="${i}">${esc(x.name)} · ${esc(x.znr)}</button>`).join('')}</div>`:''}
+<div class="row"><label>Mittel<input data-lf="name" list="dl-lf" value="${esc(LF.name)}" autocomplete="off"></label><datalist id="dl-lf">${S.bvl.list.map(x=>`<option value="${esc(x[0])}">${esc(x[1])}</option>`).join('')}</datalist><label>Zulassungsnummer<input data-lf="znr" value="${esc(LF.znr)}"></label></div>
+<div class="row"><label>Inhalt je Kanister<input inputmode="decimal" data-lf="je" value="${esc(LF.je)}"></label><label>Einheit<select data-lf="einheit">${['l','kg','g','ml'].map(u=>`<option${LF.einheit===u?' selected':''}>${u}</option>`).join('')}</select></label><label>Anzahl<input inputmode="numeric" data-lf="anz" value="${esc(LF.anz)}"></label><label>Geliefert am<input type="date" data-lf="datum" value="${esc(LF.datum)}"></label></div>
+<p class="note" id="lftxt">${lfText()}</p>
+<div class="acts"><button data-act="lfOk">Ins Lager buchen</button><button class="ghost" data-act="lfWeg">Abbrechen</button></div></div>`}
+function lfBuchen(){if(!darfKartei(true)){toast('Du darfst die Kartei nur ansehen.');return}const name=LF.name.trim(),n=lfSumme();if(!name){toast('Bitte das Mittel auswählen oder eintippen');return}if(!n){toast('Bitte Inhalt und Anzahl eintragen');return}
+  let m=lfZiel(),neu=!m;const alt=m&&{zugang:m.zugang,lief:m.lief};
+  if(neu)m={id:uid(),name,znr:LF.znr.trim(),typ:'',einheit:LF.einheit,wz:null,zeit:false,zugang:0,auflagen:'',ende:LF.ende||''};
+  const f=lfFaktor(LF.einheit,m.einheit);if(!f){toast(`„${m.name}“ wird in ${m.einheit} geführt. Bitte die Menge in ${m.einheit} eintragen.`);return}
+  const menge=Math.round(n*f*1e4)/1e4;m.zugang=Math.round(((pn(m.zugang)||0)+menge)*1e4)/1e4;m.lief=[...(m.lief||[]),{d:LF.datum||TODAY,menge}];if(neu)S.mittel.push(m);LF=null;
+  save(`${num(menge)} ${m.einheit} ${m.name} ins Lager gebucht`,()=>{if(neu)S.mittel.splice(S.mittel.findIndex(x=>x.id===m.id),1);else{const o=mittel(m.id);if(o){o.zugang=alt.zugang;if(alt.lief)o.lief=alt.lief;else delete o.lief}}save('Buchung zurückgenommen')})}
+
 function vMittel(){
   const f=ME;
   return `<h1>Mittel & Lager</h1><p class="lead">Der Verbrauch wird aus den erfassten Anwendungen automatisch abgebucht. Zulassungsnummer, Wartezeit und Auflagen stehen in der <a href="https://psm-zulassung.bvl.bund.de/psm/jsp/" target="_blank" rel="noopener">BVL-Datenbank</a>.</p>
@@ -577,9 +610,9 @@ ${f?`<div class="card"><h3 style="margin-bottom:12px">${f.id?'Mittel bearbeiten'
 <div class="row"><label>Einheit<select data-me="einheit">${['l','kg','g','ml'].map(u=>`<option${f.einheit===u?' selected':''}>${u}</option>`).join('')}</select></label><label>Wartezeit (Tage)<input inputmode="numeric" data-me="wz" value="${esc(f.wz??'')}" placeholder="leer = keine / F"></label><label>Zugang gesamt<input inputmode="decimal" data-me="zugang" value="${esc(f.zugang??'')}"></label></div>
 <label>Auflagen<input data-me="auflagen" value="${esc(f.auflagen)}" placeholder="z. B. NW605-1, NT102"></label>
 <label><input type="checkbox" data-me="zeit" ${f.zeit?'checked':''}>Anwendung auf bestimmte Tageszeiten beschränkt – Uhrzeit wird Pflicht</label>
-<div class="acts"><button data-act="meSave">Speichern</button><button class="ghost" data-act="meCancel">Abbrechen</button>${f.id&&!psmAll().some(m=>(m.mittel||[]).some(x=>x.mittelId===f.id))?'<button class="danger" data-act="meDel">Mittel löschen</button>':''}</div></div>`:'<div class="acts" style="margin-bottom:14px"><button data-act="meNew">+ Mittel anlegen</button></div>'}
+<div class="acts"><button data-act="meSave">Speichern</button><button class="ghost" data-act="meCancel">Abbrechen</button>${f.id&&!psmAll().some(m=>(m.mittel||[]).some(x=>x.mittelId===f.id))?'<button class="danger" data-act="meDel">Mittel löschen</button>':''}</div></div>`:LF?vLieferung():`<div class="acts" style="margin-bottom:14px"><label class="btn foto" style="margin:0">Etikett fotografieren<input type="file" accept="image/*" capture="environment" id="lffoto" style="display:none"></label><label class="btn" style="margin:0">Foto auswählen<input type="file" accept="image/*" id="lfbild" style="display:none"></label><button class="ghost" data-act="lfNeu">+ Lieferung</button><button class="ghost" data-act="meNew">+ Mittel anlegen</button></div>`}
 <div class="card list">${S.mittel.map(m=>{const u=used(m.id),z=pn(m.zugang)||0,r=z-u,p=z>0?Math.max(0,Math.min(100,r/z*100)):0;return `<div class="it"><div><b>${esc(m.name)}</b> <span class="chip">${esc(m.typ||'–')}</span><br>${bieneBadge(bieneOf(m))} <span class="note">Zul.-Nr. ${esc(m.znr||'fehlt')} · Wartezeit ${pn(m.wz)>0?num(m.wz)+' Tage':(()=>{const d=detOf(m);return d&&d.w?'je Kultur laut BVL':'keine/F'})()}${(()=>{const d=detOf(m);return d&&d.t?' · NB6621: Uhrzeit Pflicht':d&&d.m?' · NB6623: Uhrzeit bei Tankmischung':m.zeit?' · Uhrzeit Pflicht':''})()}${(()=>{const d=detOf(m);if(!d||!d.w)return '';const W=Object.entries(d.w).filter(([k])=>S.schlaege.some(x=>x.eppo===k||(EGRP[x.eppo]||[]).includes(k))).map(([k,t])=>(EPPO.find(e=>e[0]===k)||[k,KGRP[k]||k])[1]+' '+t+' T');return W.length?'<br>Wartezeit: '+esc(W.join(' · ')):''})()}${(()=>{const d=detOf(m);if(!d||!d.b)return '';const B=Object.entries(d.b).filter(([k])=>S.schlaege.some(x=>x.eppo===k||(EGRP[x.eppo]||[]).includes(k))).map(([k,r])=>(EPPO.find(e=>e[0]===k)||[k,KGRP[k]||k])[1]+' '+r[0]+'–'+r[1]);return B.length?'<br>BBCH: '+esc(B.join(' · ')):''})()}${(()=>{const d=detOf(m);if(!d||!d.a)return '';const nw=d.a.filter(a=>/^NW/.test(a[0])&&a[1]!=null).map(a=>a[1]),nt=[...new Set(d.a.filter(a=>/^NT/.test(a[0])).map(a=>a[0]))];return '<br>Abstände: '+(nw.length?'Gewässer bis '+num(Math.max(...nw))+' m':'')+(nw.length&&nt.length?' · ':'')+(nt.length?esc(nt.join(', ')):'')})()}</span>${m.ende?(m.ende<TODAY?` <span class="chip no">Zulassung abgelaufen ${fmt(m.ende)} – Aufbrauchfrist prüfen</span>`:diff(TODAY,m.ende)<180?` <span class="chip no">Zulassung endet ${fmt(m.ende)}</span>`:''):''}
-<div class="meter ${r<0||p<15?'low':''}"><i style="width:${p}%"></i></div><span class="note">Bestand ${num(r)} ${esc(m.einheit)} (Zugang ${num(z)}, verbraucht ${num(u)})</span></div><button class="ghost small" data-act="meEdit" data-id="${esc(m.id)}">Bearbeiten</button></div>`}).join('')||'<p class="note">Noch keine Mittel.</p>'}</div>`;
+<div class="meter ${r<0||p<15?'low':''}"><i style="width:${p}%"></i></div><span class="note">Bestand ${num(r)} ${esc(m.einheit)} (Zugang ${num(z)}, verbraucht ${num(u)})${(m.lief||[]).length?`<br>Letzte Lieferung: ${num(m.lief[m.lief.length-1].menge)} ${esc(m.einheit)} am ${fmt(m.lief[m.lief.length-1].d)}`:''}</span></div><div class="acts" style="margin:0"><button class="ghost small" data-act="lfNeu" data-id="${esc(m.id)}">+ Lieferung</button><button class="ghost small" data-act="meEdit" data-id="${esc(m.id)}">Bearbeiten</button></div></div>`}).join('')||'<p class="note">Noch keine Mittel.</p>'}</div>`;
 }
 
 function exportRows(){
@@ -824,6 +857,7 @@ ROOT_ON('input',e=>{
   else if(d.sq!=null){SQ=t.value;clearTimeout(window._sq);window._sq=setTimeout(()=>{render();const i=$('[data-sq]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)}
   else if(d.bulk!=null){t.checked?BULK.add(d.bulk):BULK.delete(d.bulk);render()}
   else if(d.bulkall!=null){const q=SQ.toLowerCase();sorted().filter(s=>!q||(s.name+' '+(s.kultur||'')).toLowerCase().includes(q)).forEach(s=>t.checked?BULK.add(s.id):BULK.delete(s.id));render()}
+  else if(d.lf){LF[d.lf]=t.value;if(d.lf==='name'){const x=bvlFind(t.value);LF.znr=x?x[1]:'';LF.ende=x?x[2]||'':'';const z=$('[data-lf="znr"]');if(z)z.value=LF.znr}if(d.lf==='znr'){LF.znr=t.value.trim();LF.ende=(S.bvl.list.find(x=>x[1]===LF.znr)||[])[2]||''}const y=$('#lftxt');if(y)y.innerHTML=lfText()}
   else if(d.me){ME[d.me]=t.type==='checkbox'?t.checked:t.value;if(d.me==='name'){const b=bvlFind(t.value);if(b){ME.znr=b[1];ME.ende=b[2]||'';const z=$('[data-me="znr"]');if(z)z.value=b[1];const e=$('#bvlhint');if(e)e.textContent=b[2]?'Zulassung bis '+fmt(b[2]):'Aus BVL-Liste übernommen'}}}
   else if(d.jf){JF[d.jf]=t.value;if(d.jf!=='q'){render()}else{clearTimeout(window._jq);window._jq=setTimeout(()=>{render();const i=$('[data-jf="q"]');if(i){i.focus();i.setSelectionRange(i.value.length,i.value.length)}},250)}}
   else if(d.ex){EX[d.ex]=t.value;exOut='';render()}
@@ -831,6 +865,7 @@ ROOT_ON('input',e=>{
 ROOT_ON('change',e=>{
   const t=e.target;
   if(t.dataset.me&&t.type==='checkbox')ME.zeit=t.checked;
+  if((t.id==='lffoto'||t.id==='lfbild')&&t.files[0]){scanFoto(t.files[0]);return}
   if(t.id==='feldimp'&&t.files[0]){KAPP.einlesen(t.files[0]).then(L=>{const da=x=>S.schlaege.some(s=>s.name.toLowerCase()===x.name.toLowerCase()&&Math.abs((pn(s.ha)||0)-(x.ha||KAPP.ha(x.punkte)))<.05);IMPF={neu:L.filter(x=>!da(x)),doppelt:L.filter(da).length};render()}).catch(err=>toast(err&&err.message||'Die Datei konnte nicht gelesen werden'));return}
   if(t.id==='bvlimp'&&t.files[0]){const f=t.files[0],r=new FileReader();r.onload=()=>{try{BVLP=parseBVL(r.result,f.name);render()}catch(err){toast('Die Datei konnte nicht gelesen werden – bitte JSON oder CSV der BVL-Mittelliste wählen.')}};r.readAsText(f);return}
   if(t.id==='imp'&&t.files[0]){const r=new FileReader();r.onload=()=>{try{const d=JSON.parse(r.result);if(!Array.isArray(d.schlaege)||!Array.isArray(d.massnahmen))throw 0;
@@ -915,8 +950,12 @@ ROOT_ON('click',e=>{
     if(!F.id&&!F.anwender)F.anwender=S.anwender[0]||'';if(KCFG.betriebNeu)KCFG.betriebNeu(S.betrieb);save('Betrieb gespeichert');return}
   if(a==='seSave'){if(EIGEN){SE.name=String(SE.name||'').trim();SE.ha=pn(SE.ha);if(!SE.name||!(SE.ha>0)){toast('Bitte Name und Größe des Schlags angeben');SE.ha=SE.ha??'';return}}const s={...SE,eppo:(String(SE.eppo||'').trim()||eppoFor(SE.kultur)).toUpperCase(),id:SE.id||uid()};const o=schlag(s.id);if(o)Object.assign(o,s);else S.schlaege.push(s);SE=null;save('Schlag gespeichert');return}
   if(a==='seDel'){const i=S.schlaege.findIndex(s=>s.id===SE.id);const [rm]=S.schlaege.splice(i,1);SE=null;save('Schlag gelöscht',()=>{S.schlaege.splice(i,0,rm);save('Schlag wiederhergestellt')});return}
-  if(a==='meNew'){ME={id:null,name:'',znr:'',typ:'',einheit:'l',wz:'',zeit:false,zugang:'',auflagen:''};render();return}
-  if(a==='meEdit'){ME={...mittel(id)};render();return}
+  if(a==='lfNeu'){const m=id&&mittel(id);ME=null;LF=lfLeer(m?{name:m.name,znr:m.znr||'',ende:m.ende||'',einheit:m.einheit||'l'}:{});render();if(m)R0.scrollIntoView({block:'start'});return}
+  if(a==='lfWeg'){LF=null;render();return}
+  if(a==='lfNimm'){lfWahl(LF.k[+b.dataset.i]);render();return}
+  if(a==='lfOk'){lfBuchen();return}
+  if(a==='meNew'){LF=null;ME={id:null,name:'',znr:'',typ:'',einheit:'l',wz:'',zeit:false,zugang:'',auflagen:''};render();return}
+  if(a==='meEdit'){LF=null;ME={...mittel(id)};render();return}
   if(a==='meCancel'){ME=null;render();return}
   if(a==='meSave'){if(!ME.name.trim()){toast('Bitte einen Handelsnamen eingeben');return}const m={...ME,name:ME.name.trim(),znr:String(ME.znr||'').trim(),wz:pn(ME.wz),zugang:pn(ME.zugang),id:ME.id||uid()};const o=mittel(m.id);if(o)Object.assign(o,m);else S.mittel.push(m);ME=null;save('Mittel gespeichert');return}
   if(a==='meDel'){const i=S.mittel.findIndex(m=>m.id===ME.id);const [rm]=S.mittel.splice(i,1);ME=null;save('Mittel gelöscht',()=>{S.mittel.splice(i,0,rm);save('Mittel wiederhergestellt')});return}
