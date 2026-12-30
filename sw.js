@@ -1,7 +1,8 @@
 /* Schlagkartei (eigenständig) – Offline-Start. */
-const CACHE = "schlagkartei-v3";
+const CACHE = "schlagkartei-v4";
 const SHELL = ["./", "app.js", "app.css", "firebase-config.js", "manifest.webmanifest", "icon-192.png", "icon-512.png",
-  "kartei.js", "kartei.css", "leaflet.js", "leaflet.css", "bvl/mittel.json", "bvl/details.json", "ocr/etikett.js"];
+  "kartei.js", "kartei.css", "leaflet.js", "leaflet.css", "bvl/mittel.json", "bvl/details.json", "ocr/etikett.js",
+  "hofbuch.js", "hofbuch.css", "hofbuch.json"];
 const SDK = ["app", "auth", "firestore"].map(n => `https://www.gstatic.com/firebasejs/10.12.2/firebase-${n}-compat.js`);
 self.addEventListener("install", e => e.waitUntil(caches.open(CACHE).then(c => Promise.allSettled([
   ...SHELL.map(u => c.add(u)), ...SDK.map(u => c.add(new Request(u, { mode: "no-cors" })))])).then(() => self.skipWaiting())));

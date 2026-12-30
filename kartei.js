@@ -253,7 +253,7 @@ function waitUntil(sid){
 const lastOf=(sid,art)=>S.massnahmen.filter(m=>m.schlagId===sid&&(!art||m.art===art)).sort((a,b)=>b.datum.localeCompare(a.datum))[0];
 
 /* Ansicht */
-const VIEWS={bbch:'BBCH nachtragen',start:'Übersicht',erfassen:'Erfassen',journal:'Journal',schlaege:'Schläge',mittel:'Mittel & Lager',duengung:'Düngung',export:'Export',...(EIGEN?{betrieb:'Betrieb'}:{})};
+const VIEWS={bbch:'BBCH nachtragen',start:'Übersicht',erfassen:'Erfassen',journal:'Journal',schlaege:'Schläge',mittel:'Mittel & Lager',duengung:'Düngung',export:'Export',...(EIGEN?{hofbuch:'Hofbuch',betrieb:'Betrieb'}:{})};
 let view='start';
 const blankF=()=>({id:null,art:'PSM',datum:TODAY,uhrzeit:'',schlagId:'',flaeche:'',anwender:S.anwender[0]||'',maschine:'',mittel:[{mittelId:'',menge:''}],bbch:'',wasser:'',beschreibung:'',notiz:'',duengerId:'',dmenge:''});
 let F=blankF(),QT='',aiNote='',aiBusy=false;
@@ -264,7 +264,7 @@ let SE=null,ME=null,pendingDel=null,EX={jahr:EJ0,schlag:''},exOut='';
 function render(){
   if(KAPP.view()!=='kartei')return;
   if(!darfKartei()){R0.innerHTML='<p class="note">Kein Zugriff auf die Schlagkartei.</p>';return}
-  const body=READY?({bbch:vBbch,start:vStart,erfassen:vErfassen,journal:vJournal,schlaege:vSchlaege,mittel:vMittel,duengung:vDuengung,export:vExport,betrieb:vBetrieb})[view]():'<p class="note">Kartei wird geladen …</p>';
+  const body=READY?({bbch:vBbch,start:vStart,erfassen:vErfassen,journal:vJournal,schlaege:vSchlaege,mittel:vMittel,duengung:vDuengung,export:vExport,hofbuch:()=>window.HofbuchHtml?HofbuchHtml():'',betrieb:vBetrieb})[view]():'<p class="note">Kartei wird geladen …</p>';
   /* Karte nicht bei jedem Neuzeichnen neu bauen (sonst flackert sie beim Start): vorhandene Karte aufheben und wieder einsetzen */
   let altKarte=null;const sig=kSig();
   if(KM||KPEND){if(KM)try{KMV={c:KM.center(),z:KM.zoom()}}catch(e){}const el=$('#kmap');if(el&&view==='start'&&READY&&KSIG===sig){altKarte=el;el.remove()}else{KM=null;KPOLY={};KPEND=null}}
@@ -275,6 +275,7 @@ function render(){
 }
 function go(v){view=VIEWS[v]?v:'start';SE=NEXT_SE;NEXT_SE=null;DE=null;DG=null;BVLP=null;ME=null;LF=null;pendingDel=null;exOut='';render();R0.scrollIntoView({block:'start'})}
 KarteiRender=render;
+if(EIGEN)window.KarteiBetrieb={get:()=>S.betrieb,darf:()=>darfKartei(true),set:(b,msg,undo)=>{S.betrieb=b;save(msg,undo)}};
 /* Kopfleiste (Tally) in der Kartei: Maßnahmen im Erntejahr, offene Pflichtangaben, nächste Abgabe */
 KarteiTally=function(){const t=document.getElementById('tally');if(!t||!READY)return;const lb=document.getElementById('tallyLbl');if(lb)lb.hidden=true;
   const ej=ejVon(TODAY,''),M=S.massnahmen.filter(m=>(m.ej||ejVon(m.datum,m.art))===ej),offen=M.filter(m=>gaps(m).length).length;
@@ -562,6 +563,7 @@ function schlagNeu(){
 const LAENDER=['Baden-Württemberg','Bayern','Berlin','Brandenburg','Bremen','Hamburg','Hessen','Mecklenburg-Vorpommern','Niedersachsen','Nordrhein-Westfalen','Rheinland-Pfalz','Saarland','Sachsen','Sachsen-Anhalt','Schleswig-Holstein','Thüringen'];
 function vBetrieb(){const b={...S.betrieb,...(BSD||{})},liste=k=>BSD&&BSD[k]!=null?BSD[k]:S[k].join('\n');return `<h1>${S.betrieb.name?'Betrieb':'Willkommen in deiner Schlagkartei'}</h1><p class="lead">${S.betrieb.name?'Diese Angaben gelten für die ganze Kartei.':'Trag zuerst deinen Betrieb ein. Danach kommen die Schläge und die Mittel, dann kannst du loslegen.'}</p>
 <div class="card"><div class="row"><label>Name des Betriebs<input data-bs="name" value="${esc(b.name)}" maxlength="80"></label><label>Bundesland<select data-bs="land"><option value="">Bitte wählen</option>${LAENDER.map(l=>`<option${b.land===l?' selected':''}>${l}</option>`).join('')}</select></label></div>
+<label>Adresse (freiwillig, steht auf Ausdrucken aus dem Hofbuch)<input data-bs="adr" value="${esc(b.adr||'')}" maxlength="160"></label>
 <label>Anwender (einer je Zeile, der erste wird vorgeschlagen)<textarea data-bs="anwender" placeholder="Vor- und Nachname">${esc(liste('anwender'))}</textarea></label>
 <label>Maschinen (eine je Zeile, freiwillig)<textarea data-bs="maschinen" placeholder="z. B. Traktor + Feldspritze">${esc(liste('maschinen'))}</textarea></label>
 <label><input type="checkbox" data-bs="duengung" ${b.duengung!==false?'checked':''}>Auch Düngung und Düngebedarfsermittlung nutzen</label>
@@ -946,7 +948,7 @@ ROOT_ON('click',e=>{
   if(a==='impOk'){const n=IMPF.neu.length;IMPF.neu.forEach(f=>{const s={id:uid(),own:true,nr:f.nr||'',name:f.name,ha:Math.round((f.ha||KAPP.ha(f.punkte))*10000)/10000,nutz:'acker',flik:f.flik||'',kultur:f.kultur||'',eppo:eppoOf(f.kultur),sorte:'',rot:false,gelb:false,ff:{}};setGrenze(s,f.punkte);S.schlaege.push(s)});IMPF=null;save(n+(n===1?' Schlag':' Schläge')+' übernommen');return}
   if(a==='bsSave'){const g=n=>(R0.querySelector('[data-bs="'+n+'"]')||{}),li=v=>[...new Set(String(v||'').split('\n').map(x=>x.trim()).filter(Boolean))];
     const nm=String(g('name').value||'').trim();if(!nm){toast('Bitte den Namen des Betriebs eintragen');return}
-    S.betrieb={name:nm,land:g('land').value||'',duengung:!!g('duengung').checked};S.anwender=li(g('anwender').value);S.maschinen=li(g('maschinen').value);BSD=null;
+    S.betrieb={...S.betrieb,name:nm,adr:String(g('adr').value||'').trim(),land:g('land').value||'',duengung:!!g('duengung').checked};S.anwender=li(g('anwender').value);S.maschinen=li(g('maschinen').value);BSD=null;
     if(!F.id&&!F.anwender)F.anwender=S.anwender[0]||'';if(KCFG.betriebNeu)KCFG.betriebNeu(S.betrieb);save('Betrieb gespeichert');return}
   if(a==='seSave'){if(EIGEN){SE.name=String(SE.name||'').trim();SE.ha=pn(SE.ha);if(!SE.name||!(SE.ha>0)){toast('Bitte Name und Größe des Schlags angeben');SE.ha=SE.ha??'';return}}const s={...SE,eppo:(String(SE.eppo||'').trim()||eppoFor(SE.kultur)).toUpperCase(),id:SE.id||uid()};const o=schlag(s.id);if(o)Object.assign(o,s);else S.schlaege.push(s);SE=null;save('Schlag gespeichert');return}
   if(a==='seDel'){const i=S.schlaege.findIndex(s=>s.id===SE.id);const [rm]=S.schlaege.splice(i,1);SE=null;save('Schlag gelöscht',()=>{S.schlaege.splice(i,0,rm);save('Schlag wiederhergestellt')});return}

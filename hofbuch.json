@@ -1,0 +1,797 @@
+{
+ "stand": "2026-12-30",
+ "hinweis": "Recherchiert, aber keine Rechtsberatung. Im Zweifel bei der zuständigen Stelle nachfragen.",
+ "kapitel": [
+  {
+   "id": "acker",
+   "t": "Acker, Düngung & Pflanzenschutz",
+   "i": "🌾",
+   "kurz": "Dokumentation, Düngung, Gewässer, Agrarantrag.",
+   "artikel": [
+    {
+     "id": "psm",
+     "t": "Pflanzenschutz",
+     "uns": "Jede Anwendung in der Schlagkartei eintragen. Ab 2027 muss die Aufzeichnung elektronisch sein.",
+     "p": [
+      "**Ab 1. Januar 2027** müssen Pflanzenschutz-Aufzeichnungen elektronisch und maschinenlesbar vorliegen.",
+      "**Aufzuschreiben:** Anwender, vollständiger Mittelname mit Zulassungsnummer, Zeitpunkt, Menge, Fläche und Kultur – ohne Verzögerung, in der Regel innerhalb von 14 Tagen.",
+      "**Aufbewahrung:** mindestens 3 Jahre.",
+      "**Sachkunde:** Die Karte gilt unbefristet, aber Fortbildung ist Pflicht. Ab 2027 spätestens sechs Jahre nach der letzten Fortbildung (bisher drei). Nachweise aufheben.",
+      "**Spritzen-TÜV:** Pflanzenschutzgeräte alle sechs Kalenderhalbjahre prüfen lassen, auch Granulatstreuer (z. B. Schneckenkorn)."
+     ],
+     "q": [
+      [
+       "LfULG: Elektronische Aufzeichnungspflicht ab 2027",
+       "https://landwirtschaft.sachsen.de/download/20260319_Fachbeitrag_PSM_Aufzeichnungspflicht_elektronisch_2026.pdf"
+      ],
+      [
+       "Pflanzenschutz-Geräteverordnung § 3",
+       "https://www.gesetze-im-internet.de/pflschger_tv/__3.html"
+      ],
+      [
+       "LLH: Sachkunde – Neuerungen ab 2027",
+       "https://llh.hessen.de/pflanze/pflanzenschutz/pflanzenschutz-sachkunde-neuerungen-2027/"
+      ]
+     ],
+     "frist": [
+      "psm27"
+     ],
+     "vorlage": [
+      "psm"
+     ]
+    },
+    {
+     "id": "duengung",
+     "t": "Düngung (DüV)",
+     "uns": "Düngebedarf und Düngemaßnahmen lassen sich in der Schlagkartei erfassen.",
+     "p": [
+      "[HE]**Rote Gebiete:** Hessen setzt die Zusatzauflagen seit 16.01.2026 bis auf Weiteres nicht mehr durch. Alle übrigen Regeln der DüV gelten weiter. Eine neue Düngeverordnung soll ab 2028 kommen.",
+      "**Stoffstrombilanz:** seit 8. Juli 2025 abgeschafft.",
+      "**Düngebedarfsermittlung (DBE):** vor jeder wesentlichen N- oder P-Düngung je Schlag erstellen und aufbewahren.",
+      "**Aufzeichnung:** jede Düngemaßnahme spätestens 14 Tage nach dem Ausbringen dokumentieren.",
+      "**Bis 31. März:** Zusammenfassung des gesamtbetrieblichen Düngemitteleinsatzes für das Vorjahr.",
+      "**Sperrzeiten:** N-Dünger auf Acker ab Ernte der Hauptfrucht bis 31. Januar (Ausnahmen im Herbst für Zwischenfrucht, Winterraps, Wintergerste). Phosphat-Dünger, Festmist und Kompost 1. Dezember bis 15. Januar.",
+      "**Güllelager:** Wer Gülle oder flüssige Gärreste erzeugt, braucht in der Regel Platz für mindestens 6 Monate."
+     ],
+     "q": [
+      [
+       "[HE]HMLU: Zusatzauflagen Rote Gebiete ausgesetzt",
+       "https://landwirtschaft.hessen.de/presse/hessen-setzt-zusatzauflagen-in-roten-gebieten-aus"
+      ],
+      [
+       "[HE]LLH: Termine Pflanzenbau 2026",
+       "https://llh.hessen.de/wp-content/uploads/2026/01/JP_A4_Termine_Pflanzenbau_20260121.pdf"
+      ]
+     ],
+     "frist": [
+      "nacker",
+      "pdez",
+      "duengsum",
+      "nherbst",
+      "gsperr"
+     ]
+    },
+    {
+     "id": "wirtschaftsduenger",
+     "t": "Gülle/Mist abgeben oder aufnehmen",
+     "uns": "Gilt auch, wenn du nur Gülle oder Mist von anderen Betrieben bekommst. Vorlage: „Wirtschaftsdünger-Abgabe“.",
+     "p": [
+      "Abgeber, Beförderer und Empfänger müssen **spätestens einen Monat** nach der Abgabe aufzeichnen (Empfänger, die im eigenen Betrieb ausbringen: zwei Monate).",
+      "Aufzuschreiben sind u. a. Namen und Anschriften, Datum, Menge in Tonnen Frischmasse und Art des Düngers sowie die Nährstoffmengen nach § 3 WDüngV.",
+      "Aufbewahrung: mindestens 3 Jahre.",
+      "Wer Wirtschaftsdünger aus anderen Bundesländern aufnimmt, muss das zusätzlich bis 31. März melden."
+     ],
+     "q": [
+      [
+       "[HE]RP Kassel: WDüngV in Hessen",
+       "https://rp-kassel.hessen.de/sites/rp-kassel.hessen.de/files/2022-05/flyer_0.pdf"
+      ],
+      [
+       "§ 3 WDüngV",
+       "https://www.gesetze-im-internet.de/wd_ngv/__3.html"
+      ]
+     ],
+     "vorlage": [
+      "wdueng"
+     ]
+    },
+    {
+     "id": "gewaesser",
+     "t": "Abstände zu Gewässern (Hessen)",
+     "uns": "Gilt an jedem Graben und Bach, der dauernd oder zeitweise Wasser führt.",
+     "p": [
+      "**4 m ab Böschungsoberkante:** Pflanzenschutz- und Düngemittel dürfen dort weder eingesetzt noch gelagert werden. Auch Pflügen ist in diesem Streifen verboten (Hessisches Wassergesetz § 23).",
+      "Der gesamte Gewässerrandstreifen ist im Außenbereich 10 m breit.",
+      "Zusätzlich gelten die **Abstandsauflagen auf dem Etikett** des Pflanzenschutzmittels (z. B. NW-Auflagen). Die können deutlich mehr als 4 m verlangen.",
+      "An Hängen gibt die Düngeverordnung (§ 5) zusätzliche Abstände und Auflagen vor."
+     ],
+     "q": [
+      [
+       "RP Gießen: Abstände nach Hessischem Wassergesetz",
+       "https://pflanzenschutzdienst.rp-giessen.de/fileadmin/dokumente/warndienst/saison_2022/hessisches_wassergesetz_abstaende.ppt__Kompatibilitaetsmodus_.pdf"
+      ],
+      [
+       "§ 23 HWG Gewässerrandstreifen",
+       "https://www.anwalt24.de/gesetze/hwg-3/23"
+      ]
+     ],
+     "he": true
+    },
+    {
+     "id": "uesg",
+     "t": "Überschwemmungsgebiete",
+     "uns": "Ob ein Schlag betroffen ist, zeigt das Geoportal deines Bundeslands.",
+     "p": [
+      "In festgesetzten Überschwemmungsgebieten ist u. a. **die Umwandlung von Grünland in Ackerland** verboten.",
+      "Ebenfalls verboten: **wassergefährdende Stoffe außerhalb von Anlagen lagern** und Gegenstände nicht nur kurzfristig ablagern, die den Abfluss behindern oder weggeschwemmt werden können (z. B. Siloballen, Mietenlager).",
+      "Dünger und Pflanzenschutzmittel dürfen im Rahmen der ordnungsgemäßen Landwirtschaft weiter ausgebracht werden; andere wassergefährdende Stoffe dürfen nicht auf den Boden aufgebracht oder abgelagert werden.",
+      "Ausnahmen genehmigt die Untere Wasserbehörde."
+     ],
+     "q": [
+      [
+       "§ 78a WHG",
+       "https://www.gesetze-im-internet.de/whg_2009/__78a.html"
+      ]
+     ]
+    },
+    {
+     "id": "gap",
+     "t": "Agrarantrag & GLÖZ",
+     "uns": "Den Fruchtwechsel (GLÖZ 7) prüft die Schlagkartei automatisch.",
+     "p": [
+      "**Gemeinsamer Antrag:** spätestens 15. Mai. Einzelne Flächen lassen sich bis 31. Mai ohne Kürzung nachmelden, Änderungen gehen bis 30. September.",
+      "**Hauptkultur** ist, was vom 1. Juni bis 15. Juli am längsten auf der Fläche steht.",
+      "**Konditionalität:** 9 GLÖZ-Standards. Die Länder geben jedes Jahr eine Broschüre dazu heraus.",
+      "**GLÖZ 5:** Pflugverbot in der Erosionskulisse Wasser vom 1. Dezember bis 15. Februar.",
+      "**GLÖZ 6:** Mindestens 80 % der Ackerfläche müssen nach der Ernte bis 31. Dezember bedeckt sein. Auf schweren Böden und vor frühen Sommerkulturen endet das früher.",
+      "**Bis 10 ha Gesamtfläche** gibt es bei der Konditionalität keine Kontrollen und Kürzungen.",
+      "**Hecken:** Schnittverbot für Hecken und Bäume vom 1. März bis 30. September."
+     ],
+     "q": [
+      [
+       "[HE]HMLU: Broschüre Konditionalität 2026",
+       "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2026-04/hmlu_broschuere_konditionalitaet_2026_0.pdf"
+      ],
+      [
+       "[HE]WIBank: Merkblatt Gemeinsamer Antrag 2026",
+       "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-04/merkblatt_zum_ga_2026.pdf"
+      ],
+      [
+       "Praxis-Agrar: GAP 2026",
+       "https://www.praxis-agrar.de/betrieb/recht/die-gap-gemeinsame-agrarpolitik/gap-2026-was-ist-neu"
+      ]
+     ],
+     "frist": [
+      "gap",
+      "gapnach",
+      "gapaend",
+      "haupt",
+      "pflug",
+      "hecke",
+      "brache"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "anlagen",
+   "t": "Gebäude & Anlagen",
+   "i": "🏚️",
+   "kurz": "Güllebehälter, Mist- und Silolager.",
+   "artikel": [
+    {
+     "id": "awsv",
+     "t": "Güllebehälter & JGS-Anlagen (AwSV)",
+     "uns": "Vor einem Neubau oder Umbau früh mit der Unteren Wasserbehörde sprechen.",
+     "p": [
+      "Neubau, wesentliche Änderung oder Stilllegung von Güllebehältern mit mehr als 500 m³ Gesamtvolumen muss mindestens 6 Wochen vorher angezeigt werden.",
+      "Ab dieser Größe dürfen nur Fachbetriebe bauen, und ein Sachverständiger muss vor Inbetriebnahme prüfen.",
+      "Erdbecken müssen alle 5 Jahre wiederkehrend geprüft werden (im Wasserschutzgebiet alle 30 Monate)."
+     ],
+     "q": [
+      [
+       "AwSV Anlage 7",
+       "https://www.gesetze-im-internet.de/awsv/anlage_7.html"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fahrzeuge",
+   "t": "Fahrzeuge, Diesel & Strom",
+   "i": "🚜",
+   "kurz": "Führerschein, TÜV, Agrardiesel, Stromsteuer.",
+   "artikel": [
+    {
+     "id": "fuehrerschein",
+     "t": "Führerschein L und T",
+     "uns": "Für Fahrten mit Traktor nur für land- oder forstwirtschaftliche Zwecke.",
+     "p": [
+      "**Klasse L** (in B enthalten): Zugmaschinen bis 40 km/h, mit Anhänger bis 25 km/h.",
+      "**Klasse T:** Zugmaschinen bis 60 km/h (auch mit Anhänger) und selbstfahrende Arbeitsmaschinen bis 40 km/h, z. B. Mähdrescher. Mindestalter 16; bis 18 nur bis 40 km/h.",
+      "Beide Klassen gelten nur für land- oder forstwirtschaftliche Zwecke.",
+      "Ob Lohndrusch noch als landwirtschaftlich gilt, mit dem Steuerberater klären – davon hängen Zulassung, Steuerbefreiung und Führerscheinklasse ab."
+     ],
+     "q": [
+      [
+       "ADAC: Führerscheinklassen L und T",
+       "https://www.adac.de/verkehr/rund-um-den-fuehrerschein/klassen/traktor/"
+      ],
+      [
+       "top agrar: Wann reicht Klasse T?",
+       "https://www.topagrar.com/betriebsleitung/news/traktor-fuhrerschein-wann-reicht-klasse-t-wann-ist-lkw-pflicht-e-20022740.html"
+      ]
+     ]
+    },
+    {
+     "id": "hu",
+     "t": "Hauptuntersuchung (TÜV)",
+     "uns": "Der nächste Termin steht auf der Plakette und im Fahrzeugschein.",
+     "p": [
+      "**Traktoren bis 40 km/h:** alle 24 Monate, unabhängig vom Gewicht.",
+      "**Traktoren über 40 km/h:** Das Intervall hängt vom zulässigen Gesamtgewicht ab, oft 12 Monate. Im Fahrzeugschein nachsehen.",
+      "**Anhänger bis 40 km/h:** alle 2 Jahre. Zulassungsfreie Anhänger mit 25-km/h-Schild sind ausgenommen.",
+      "Wer gewerblich im Lohn fährt, muss Anhänger schon ab 6 km/h zulassen."
+     ],
+     "q": [
+      [
+       "KTBL: Technische Überwachung Landmaschinen",
+       "https://www.ktbl.de/fileadmin/user_upload/Artikel/Pflanzenbau/Landmaschinen/Landmaschinen_Technische_Ueberwachung_bf.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "diesel",
+     "t": "Agrardiesel",
+     "uns": "Verbrauch über das Jahr mitschreiben, dann geht der Antrag schnell.",
+     "p": [
+      "Ab Verbrauchsjahr 2026 gibt es wieder **21,48 ct je Liter** zurück.",
+      "Antrag für 2025 bis **31.12.2026**, für 2026 bis **31.12.2027** – nur online mit Elster-Zertifikat und Registrierung im Zoll-Portal.",
+      "Diesel für Lohndrusch auf fremden Flächen nicht ungeprüft in den eigenen Antrag aufnehmen – mit dem Steuerberater klären."
+     ],
+     "q": [
+      [
+       "top agrar: Agrardieselvergütung 2027",
+       "https://www.topagrar.com/betriebsleitung/news/bleibt-es-2027-bei-der-agrardieselvergutung-trotz-tankrabatt-a-20031806.html"
+      ]
+     ],
+     "frist": [
+      "diesel"
+     ]
+    },
+    {
+     "id": "strom",
+     "t": "Stromsteuer zurückholen",
+     "uns": "Lohnt sich ab mehr als 12.500 kWh betrieblichem Strom im Jahr.",
+     "p": [
+      "Landwirtschaftliche Betriebe bekommen **2 Cent je kWh** zurück, abzüglich 250 € Selbstbehalt im Jahr.",
+      "Antrag online im Zoll-Portal mit Formular 1453, bis **31. Dezember des Folgejahres**.",
+      "Beispiel: 45.000 kWh ergeben 900 € minus 250 €, also 650 €."
+     ],
+     "q": [
+      [
+       "Zoll: Entlastung nach § 9b StromStG",
+       "https://www.zoll.de/DE/Unternehmen/Herstellung-Vertrieb-in-Deutschland/Steuern/Strom/Steuerverguenstigung/Steuerentlastung/tabelle1.html"
+      ],
+      [
+       "agrarheute: Stromsteuer zurückholen",
+       "https://www.agrarheute.com/management/stromsteuer-zurueckholen-diese-frist-sollten-landwirte-verpassen-643575"
+      ]
+     ],
+     "frist": [
+      "strom"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "personal",
+   "t": "Mitarbeiter & Arbeitsschutz",
+   "i": "👷",
+   "kurz": "Unterweisung, Mindestlohn, Aushilfen.",
+   "artikel": [
+    {
+     "id": "arbeitsschutz",
+     "t": "Unterweisung & Gefährdungsbeurteilung",
+     "uns": "Gilt, sobald jemand mitarbeitet, auch bei Aushilfen. Vorlage: „Unterweisungsnachweis“.",
+     "p": [
+      "Für Betriebe mit Beschäftigten ist eine **Gefährdungsbeurteilung** Pflicht. Sie wird schriftlich festgehalten und bei neuen Maschinen, neuen Arbeitsverfahren oder nach Unfällen angepasst.",
+      "**Unterweisung:** vor Beginn der Tätigkeit und danach mindestens einmal jährlich. Jede Unterweisung dokumentieren, auch spontane nach einem Unfall.",
+      "Die SVLFG bietet eine Handlungshilfe mit Modulen speziell für die Landwirtschaft."
+     ],
+     "q": [
+      [
+       "SVLFG: Handlungshilfe Gefährdungsbeurteilung",
+       "https://cdn.svlfg.de/fiona8-blobs/public/svlfgonpremiseproduction/3b891e16e0bffba2/f6d898df8491/gbu-gesamt-.pdf"
+      ]
+     ],
+     "vorlage": [
+      "unterweisung"
+     ]
+    },
+    {
+     "id": "lohn",
+     "t": "Mindestlohn & Aushilfen",
+     "uns": "Für Erntehelfer und andere Aushilfen.",
+     "p": [
+      "**Mindestlohn:** 13,90 € (2026), ab 1. Januar 2027 **14,60 €** brutto je Stunde. Gilt auch für Saisonkräfte.",
+      "**Kurzfristige Beschäftigung** in der Landwirtschaft: bis 15 Wochen oder 90 Arbeitstage im Kalenderjahr sozialversicherungsfrei."
+     ],
+     "q": [
+      [
+       "IHK Frankfurt: Mindestlohn",
+       "https://www.frankfurt-main.ihk.de/recht/uebersicht-alle-rechtsthemen/arbeitsrecht/mindestlohn2-5337622"
+      ],
+      [
+       "TK: Kurzfristige Beschäftigung Landwirtschaft",
+       "https://www.tk.de/firmenkunden/service/fachthemen/versicherung-fachthema/saisonarbeit-landwirtschaftliche-betriebe-2026-2205128"
+      ]
+     ]
+    }
+   ]
+  },
+  {
+   "id": "verkauf",
+   "t": "Verkauf, Rechnungen & Steuer",
+   "i": "🧾",
+   "kurz": "Direktvermarktung, E-Rechnung, Steuergrenzen.",
+   "artikel": [
+    {
+     "id": "direkt",
+     "t": "Direktvermarktung",
+     "uns": "Wer Lebensmittel ab Hof verkauft, z. B. Kartoffeln oder Gemüse, gilt als Lebensmittelunternehmer.",
+     "p": [
+      "Auch Primärerzeuger (z. B. Gemüse) müssen sich bei der Lebensmittelüberwachung registrieren. Zuständig ist meist das Veterinäramt des Kreises.",
+      "Klären, ob eine vorhandene Registrierung des Betriebs den Verkauf schon abdeckt.",
+      "Preise für Endkunden inklusive Umsatzsteuer angeben."
+     ],
+     "q": [
+      [
+       "[HE]HMLU: Meldepflicht für Primärerzeuger",
+       "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2025-02/meldepflicht-fuer-lebensmittelunternehmer-gilt-auch-fuer-fuer-die-primaerproduktion-pflanzilicher-und-tierischer-lebensmittel.pdf"
+      ]
+     ]
+    },
+    {
+     "id": "erechnung",
+     "t": "E-Rechnung",
+     "uns": "Betrifft Rechnungen an andere Unternehmen, nicht an Privatkunden.",
+     "p": [
+      "**Ab 1. Januar 2028** müssen Rechnungen an andere Unternehmen als E-Rechnung ausgestellt werden. Bei höchstens 800.000 € Umsatz 2026 geht 2027 noch Papier oder (mit Zustimmung) PDF.",
+      "**Empfangen** müssen alle Unternehmen E-Rechnungen schon seit 2025.",
+      "Rechnungen an Privatkunden sind nicht betroffen.",
+      "Eine elektronische Kassenpflicht ist im Gespräch, aber noch nicht beschlossen."
+     ],
+     "q": [
+      [
+       "DIHK: E-Rechnung 2027",
+       "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/e-rechnung-2027-endet-fuer-groessere-betriebe-die-allgemeine-uebergangsfrist--194590"
+      ]
+     ],
+     "frist": [
+      "erech"
+     ]
+    },
+    {
+     "id": "steuer",
+     "t": "Steuergrenzen",
+     "uns": "Zur Einordnung. Entscheidungen mit dem Steuerberater besprechen.",
+     "p": [
+      "**Buchführungspflicht:** ab mehr als 800.000 € Umsatz oder 80.000 € Gewinn im Jahr.",
+      "**Gewinn nach Durchschnittssätzen (§ 13a):** höchstens 20 ha, 50 Vieheinheiten und 50 ha Wald.",
+      "**Umsatzsteuer pauschal (§ 24):** bis 600.000 € Umsatz im Vorjahr, Satz derzeit 7,8 %."
+     ],
+     "q": [
+      [
+       "top agrar: Buchführung und § 13a",
+       "https://www.topagrar.com/betriebsleitung/news/raus-aus-der-buchfuhrung-c-20017615.html"
+      ],
+      [
+       "top agrar: Buchführungsgrenzen 2026",
+       "https://www.topagrar.com/betriebsleitung/news/buchfuhrung-landwirte-konnen-sich-anbauverzeichnis-sparen-20030626.html"
+      ],
+      [
+       "HNW: Umsatzsteuer 2027",
+       "https://www.hnw-fulda.de/steuernews_landwirtschaft/winter_2026/umsatzsteuer_check_2026/"
+      ]
+     ]
+    }
+   ]
+  }
+ ],
+ "vorlagen": [
+  {
+   "id": "wdueng",
+   "t": "Wirtschaftsdünger-Abgabe",
+   "g": "§ 3 WDüngV",
+   "kopf": [],
+   "sp": [
+    "Datum",
+    "Empfänger (Name, Anschrift)",
+    "Beförderer",
+    "Art (Gülle/Mist)",
+    "Menge t FM",
+    "N kg",
+    "P₂O₅ kg"
+   ],
+   "z": 15,
+   "quer": true,
+   "h": "Spätestens einen Monat nach der Abgabe aufzeichnen, 3 Jahre aufbewahren."
+  },
+  {
+   "id": "psm",
+   "t": "Pflanzenschutz – Notizzettel fürs Feld",
+   "g": "nur als Gedächtnisstütze",
+   "kopf": [
+    "Anwender"
+   ],
+   "sp": [
+    "Datum",
+    "Schlag",
+    "Kultur",
+    "Mittel + Zulassungsnr.",
+    "Aufwand / ha",
+    "Fläche ha",
+    "BBCH"
+   ],
+   "z": 15,
+   "quer": true,
+   "h": "Ab 2027 muss die Aufzeichnung elektronisch sein. Bitte zeitnah in der Schlagkartei nachtragen."
+  },
+  {
+   "id": "unterweisung",
+   "t": "Unterweisungsnachweis",
+   "g": "Arbeitsschutz",
+   "kopf": [
+    "Thema der Unterweisung",
+    "Datum",
+    "Unterwiesen von"
+   ],
+   "sp": [
+    "Name",
+    "Tätigkeit",
+    "Unterschrift"
+   ],
+   "z": 14,
+   "h": "Vor Arbeitsbeginn und mindestens einmal jährlich unterweisen."
+  }
+ ],
+ "fristen": [
+  {
+   "id": "nacker",
+   "m": 1,
+   "d": 31,
+   "a": "hinweis",
+   "b": "Düngung",
+   "t": "Letzter Tag Sperrzeit N-Dünger Ackerland",
+   "i": "Die Sperrzeit beginnt nach der Ernte der Hauptfrucht. Ab 1. Februar ist N-Düngung wieder erlaubt (Boden nicht gefroren, nass oder schneebedeckt).",
+   "u": "https://llh.hessen.de/pflanze/boden-und-duengung/duengerecht/herbstduengung/"
+  },
+  {
+   "id": "pdez",
+   "m": 12,
+   "d": 1,
+   "m2": 1,
+   "d2": 15,
+   "a": "hinweis",
+   "b": "Düngung",
+   "t": "Sperrzeit Festmist, Kompost und Phosphat-Dünger",
+   "i": "Gilt auf allen Flächen.",
+   "u": "https://llh.hessen.de/pflanze/boden-und-duengung/duengerecht/herbstduengung/"
+  },
+  {
+   "id": "gsperr",
+   "m": 11,
+   "d": 1,
+   "m2": 1,
+   "d2": 31,
+   "a": "hinweis",
+   "b": "Düngung",
+   "t": "Sperrzeit N-Dünger Grünland und mehrjähriges Feldfutter",
+   "i": "Kann vom Land regional um 2 oder 4 Wochen verschoben werden.",
+   "u": "https://llh.hessen.de/pflanze/boden-und-duengung/duengerecht/herbstduengung/"
+  },
+  {
+   "id": "g80",
+   "m": 9,
+   "d": 1,
+   "m2": 10,
+   "d2": 31,
+   "a": "hinweis",
+   "b": "Düngung",
+   "t": "Grünland: höchstens 80 kg Gesamt-N/ha aus flüssigen organischen Düngern",
+   "i": "Nur wenn der N-Bedarf das zulässt.",
+   "u": "https://llh.hessen.de/pflanze/boden-und-duengung/duengerecht/herbstduengung/"
+  },
+  {
+   "id": "nherbst",
+   "m": 10,
+   "d": 1,
+   "a": "hinweis",
+   "b": "Düngung",
+   "t": "Letzter Tag Herbst-N-Düngung auf Acker (Ausnahmen)",
+   "i": "Nur zu Zwischenfrucht, Winterraps, Feldfutter (Aussaat bis 15.9.) und Wintergerste nach Getreide (Aussaat bis 1.10.), höchstens 60 kg Gesamt-N bzw. 30 kg Ammonium-N je ha.",
+   "u": "https://llh.hessen.de/pflanze/boden-und-duengung/duengerecht/herbstduengung/"
+  },
+  {
+   "id": "pflug",
+   "m": 12,
+   "d": 1,
+   "m2": 2,
+   "d2": 15,
+   "a": "hinweis",
+   "b": "GAP",
+   "t": "Pflugverbot auf Erosionsflächen KWasser1/KWasser2 (GLÖZ 5)",
+   "i": "Welche Schläge betroffen sind, steht im Agrarportal deines Bundeslands.",
+   "u": "https://www.gesetze-im-internet.de/gapkondv/__16.html"
+  },
+  {
+   "id": "hecke",
+   "m": 3,
+   "d": 1,
+   "m2": 9,
+   "d2": 30,
+   "a": "hinweis",
+   "b": "Naturschutz",
+   "t": "Schnittverbot Hecken und Bäume",
+   "i": "Kein starker Rückschnitt oder Roden; schonende Form- und Pflegeschnitte sind erlaubt.",
+   "u": "https://llh.hessen.de/wp-content/uploads/2026/01/JP_A4_Termine_Pflanzenbau_20260121.pdf"
+  },
+  {
+   "id": "brache",
+   "m": 4,
+   "d": 1,
+   "m2": 8,
+   "d2": 15,
+   "a": "hinweis",
+   "b": "GAP",
+   "t": "Mäh- und Mulchverbot auf Brachen und stillgelegten Flächen",
+   "i": "Gilt für brachliegende oder stillgelegte Acker- und Grünlandflächen.",
+   "u": "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2026-04/hmlu_broschuere_konditionalitaet_2026_0.pdf"
+  },
+  {
+   "id": "duengsum",
+   "m": 3,
+   "d": 31,
+   "a": "aufgabe",
+   "b": "Düngung",
+   "t": "Düngebedarf und Düngemitteleinsatz des Vorjahres zusammenfassen",
+   "i": "Zwei Jahressummen für den ganzen Betrieb: Düngebedarf und ausgebrachte Nährstoffe (N und P). Am selben Tag: Wirtschaftsdünger aus anderen Bundesländern melden, falls aufgenommen.",
+   "u": "https://llh.hessen.de/wp-content/uploads/2026/01/JP_A4_Termine_Pflanzenbau_20260121.pdf"
+  },
+  {
+   "id": "gapauf",
+   "m": 3,
+   "d": 15,
+   "a": "hinweis",
+   "b": "GAP",
+   "t": "Antragstellung im Agrarportal startet (ungefähr)",
+   "i": "Neues Merkblatt der WIBank lesen.",
+   "u": "https://rp-darmstadt.hessen.de/sites/rp-darmstadt.hessen.de/files/2026-04/merkblatt_zum_ga_2026.pdf",
+   "he": true
+  },
+  {
+   "id": "gap",
+   "m": 5,
+   "d": 15,
+   "a": "aufgabe",
+   "b": "GAP",
+   "t": "Gemeinsamer Antrag (GAP) abgeben",
+   "i": "Letzter Tag ohne Kürzung. Danach bis 31. Mai 1 % weniger je Kalendertag, später wird der Antrag abgelehnt.",
+   "u": "https://www.topagrar.com/betriebsleitung/news/diese-fristen-sind-fur-landwirte-im-mai-2026-wichtig-a-20025065.html"
+  },
+  {
+   "id": "gapnach",
+   "m": 5,
+   "d": 31,
+   "a": "hinweis",
+   "b": "GAP",
+   "t": "Letzter Tag, um Flächen im GAP-Antrag nachzumelden",
+   "i": "Einzelne Flächen gehen bis dahin noch ohne Kürzung, wenn der Antrag schon rechtzeitig abgegeben ist.",
+   "u": "https://agrarportal-hessen.de/"
+  },
+  {
+   "id": "haupt",
+   "m": 6,
+   "d": 1,
+   "m2": 7,
+   "d2": 15,
+   "a": "hinweis",
+   "b": "GAP",
+   "t": "Zeitraum für die Hauptnutzung",
+   "i": "Hauptkultur ist, was in diesem Zeitraum am längsten auf der Fläche steht.",
+   "u": "https://www.topagrar.com/betriebsleitung/news/diese-fristen-sind-fur-landwirte-im-juni-2026-wichtig-b-20025839.html"
+  },
+  {
+   "id": "gapaend",
+   "m": 9,
+   "d": 30,
+   "a": "hinweis",
+   "b": "GAP",
+   "t": "Letzte Änderungen am GAP-Antrag",
+   "i": "Z. B. nach Hinweisen aus dem Flächenmonitoring.",
+   "u": "https://www.topagrar.com/betriebsleitung/news/diese-fristen-sind-fuer-landwirte-im-marz-2026-wichtig-d-20023666.html"
+  },
+  {
+   "id": "halm",
+   "m": 10,
+   "d": 1,
+   "a": "hinweis",
+   "b": "GAP",
+   "t": "Antragsfrist HALM (Hessische Agrarumweltmaßnahmen)",
+   "i": "Nur bei Neueinstieg oder Änderungen.",
+   "he": true
+  },
+  {
+   "id": "gl6ton",
+   "m": 10,
+   "d": 1,
+   "a": "hinweis",
+   "b": "GAP",
+   "t": "Mindestbodenbedeckung endet: schwere Böden (GLÖZ 6)",
+   "i": "Nur bei der Variante für Böden mit mehr als 17 % Ton. Bedeckung ab Ernte der Hauptkultur.",
+   "u": "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2026-04/hmlu_broschuere_konditionalitaet_2026_0.pdf"
+  },
+  {
+   "id": "gl6som",
+   "m": 10,
+   "d": 15,
+   "a": "hinweis",
+   "b": "GAP",
+   "t": "Mindestbodenbedeckung endet: vor frühen Sommerkulturen (GLÖZ 6)",
+   "i": "Nur auf Flächen, auf denen im nächsten Jahr eine frühe Sommerkultur steht (Aussaat bis 31. März, in Höhenlagen bis 15. April).",
+   "u": "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2026-04/hmlu_broschuere_konditionalitaet_2026_0.pdf"
+  },
+  {
+   "id": "gl6",
+   "m": 12,
+   "d": 31,
+   "a": "hinweis",
+   "b": "GAP",
+   "t": "Mindestbodenbedeckung endet: Standard (GLÖZ 6)",
+   "i": "Bis dahin müssen mindestens 80 % der Ackerfläche bedeckt sein, z. B. Winterkultur, Zwischenfrucht oder Stoppel.",
+   "u": "https://landwirtschaft.hessen.de/sites/landwirtschaft.hessen.de/files/2026-04/hmlu_broschuere_konditionalitaet_2026_0.pdf"
+  },
+  {
+   "id": "mindest",
+   "m": 11,
+   "d": 15,
+   "a": "hinweis",
+   "b": "GAP",
+   "t": "Letzter Tag Mindesttätigkeit auf stillgelegten Flächen",
+   "i": "Mindestens jedes zweite Jahr vor dem 16. November mähen und abfahren, mulchen oder eine Begrünung aussäen. Voraussetzung für die Direktzahlungen."
+  },
+  {
+   "id": "diesel",
+   "m": 12,
+   "d": 31,
+   "a": "aufgabe",
+   "b": "Diesel",
+   "t": "Agrardiesel-Antrag für das Vorjahr",
+   "i": "Online im Zoll-Portal (Elster-Zertifikat). Für Verbrauch ab 2026 wieder 21,48 ct/l.",
+   "u": "https://www.topagrar.com/betriebsleitung/news/bleibt-es-2027-bei-der-agrardieselvergutung-trotz-tankrabatt-a-20031806.html"
+  },
+  {
+   "id": "strom",
+   "m": 12,
+   "d": 31,
+   "a": "aufgabe",
+   "b": "Strom",
+   "t": "Stromsteuer-Entlastung für das Vorjahr beantragen",
+   "i": "Online im Zoll-Portal, Formular 1453. 2 ct/kWh zurück, abzüglich 250 € Selbstbehalt – lohnt ab mehr als 12.500 kWh betrieblichem Strom im Jahr.",
+   "u": "https://www.zoll.de/DE/Unternehmen/Herstellung-Vertrieb-in-Deutschland/Steuern/Strom/Steuerverguenstigung/Steuerentlastung/tabelle1.html"
+  },
+  {
+   "id": "psm27",
+   "y": 2027,
+   "m": 1,
+   "d": 1,
+   "a": "hinweis",
+   "b": "Pflanzenschutz",
+   "t": "Pflanzenschutz-Aufzeichnung nur noch elektronisch und maschinenlesbar",
+   "u": "https://landwirtschaft.sachsen.de/download/20260319_Fachbeitrag_PSM_Aufzeichnungspflicht_elektronisch_2026.pdf"
+  },
+  {
+   "id": "erech",
+   "y": 2028,
+   "m": 1,
+   "d": 1,
+   "a": "hinweis",
+   "b": "Steuer",
+   "t": "E-Rechnungspflicht für alle Rechnungen an Unternehmen",
+   "u": "https://www.dihk.de/de/serviceportal/fuer-gewerbetreibende-unternehmer/recht-regeln-und-sicherheit/e-rechnung-2027-endet-fuer-groessere-betriebe-die-allgemeine-uebergangsfrist--194590"
+  }
+ ],
+ "stellen": [
+  {
+   "n": "Landwirtschaftsamt",
+   "f": "Agrarantrag, Förderung"
+  },
+  {
+   "n": "Pflanzenschutzdienst",
+   "f": "Pflanzenschutz-Kontrollen, Sachkunde, Spritzenprüfung"
+  },
+  {
+   "n": "Landwirtschaftliche Beratung",
+   "f": "Düngung, Pflanzenbau"
+  },
+  {
+   "n": "Untere Wasserbehörde",
+   "f": "Gewässer, Güllebehälter, Überschwemmungsgebiete"
+  },
+  {
+   "n": "Untere Naturschutzbehörde",
+   "f": "Hecken, Biotope"
+  },
+  {
+   "n": "Hauptzollamt",
+   "f": "Agrardiesel, Stromsteuer"
+  },
+  {
+   "n": "SVLFG",
+   "f": "Berufsgenossenschaft, Arbeitsschutz"
+  },
+  {
+   "n": "Zulassungsstelle",
+   "f": "Fahrzeuge"
+  },
+  {
+   "n": "Steuerberater",
+   "f": "Steuer, Buchführung"
+  },
+  {
+   "n": "Landhandel",
+   "f": "Mittel, Dünger, Saatgut"
+  },
+  {
+   "n": "Werkstatt",
+   "f": "Maschinen, Spritzen-TÜV"
+  },
+  {
+   "n": "Maschinenring",
+   "f": "Lohnarbeiten, Aushilfen"
+  },
+  {
+   "n": "Versicherung",
+   "f": "Hagel, Haftpflicht, Fahrzeuge"
+  }
+ ],
+ "kreise": [
+  {
+   "n": "Schwalm-Eder-Kreis",
+   "land": "Hessen",
+   "q": "https://wibank.de/resource/blob/wibank/306096/869c75f8c665e5cbe28f56c56117c50a/halm-bewilligungsstellen-data.pdf",
+   "kontakte": [
+    {
+     "n": "Landwirtschaft und Landentwicklung, Schwalm-Eder-Kreis",
+     "f": "Agrarförderung, HALM",
+     "tel": "05681 775-8301",
+     "mail": "landwirtschaftsamt@schwalm-eder-kreis.de",
+     "adr": "Schladenweg 39, 34560 Fritzlar"
+    },
+    {
+     "n": "Umwelt (FB 60.3), Schwalm-Eder-Kreis",
+     "f": "Gewässer, Biotopschutz, Untere Wasserbehörde",
+     "tel": "",
+     "mail": "",
+     "adr": "Hans-Scholl-Straße 1, 34576 Homberg (Efze)"
+    },
+    {
+     "n": "Veterinäramt Schwalm-Eder-Kreis",
+     "f": "Lebensmittelüberwachung, Direktvermarktung, Tierhaltung",
+     "tel": "",
+     "mail": "veterinaeramt@schwalm-eder-kreis.de",
+     "adr": ""
+    },
+    {
+     "n": "Kreisverwaltung Schwalm-Eder-Kreis",
+     "f": "Zentrale, Zulassung, Führerschein",
+     "tel": "05681 775-0",
+     "mail": "info@schwalm-eder-kreis.de",
+     "adr": "Parkstraße 6, 34576 Homberg (Efze)"
+    }
+   ]
+  }
+ ]
+}
